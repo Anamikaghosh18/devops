@@ -1,0 +1,18 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: demo-job
+  namespace: nginx
+spec:
+  completions: 1
+  parallelism: 1
+  template:
+    spec:
+      containers:
+        - name: batchcontainer
+          image: busybox:latest
+          command: ["sh",  "-c", "echo Hello Dosto!! && sleep 10"]
+
+      restartPolicy: Never
+  backoffLimit: 4
+
